@@ -6,7 +6,10 @@
     <element xsi:type="archimate:BusinessProcess" name="Koordynowanie działań ratowników" id="id-4f20d7dd730b40bebb584e1bcdb40407"/>
     <element xsi:type="archimate:BusinessProcess" name="Prowadzenie akcji poszukiwawczo-ratowniczej" id="id-81d1aede439940ba8199227a8a26f535"/>
   </folder>
-  <folder name="Application" id="id-3a39efe5d7db457990f9e29ea1e2b5a7" type="application"/>
+  <folder name="Application" id="id-3a39efe5d7db457990f9e29ea1e2b5a7" type="application">
+    <element xsi:type="archimate:ApplicationComponent" id="id-01463e61378f400fa77c0fa61fe36ce1"/>
+    <element xsi:type="archimate:ApplicationComponent" name="Aplikacja mobilna SARA" id="id-058d397d693a49c989ad31f5cc7b70ce"/>
+  </folder>
   <folder name="Technology &amp; Physical" id="id-0f233cff239342c1abf84ae12cafd12d" type="technology">
     <element xsi:type="archimate:Device" name="Komputer operatora" id="id-c68de823ecca4f1db7cf8f44c594bb56">
       <documentation>Stanowisko planisty i kierownika akcji, służące do obsługi panelu koordynacyjnego.</documentation>
@@ -18,11 +21,16 @@
       <documentation>Komunikacja głosowa pomiędzy podgrupami a sztabem.</documentation>
     </element>
     <element xsi:type="archimate:Device" name="Smartfon ratownika" id="id-ced6d39d05fc4ee0a98b13ea98842a8b">
-      <documentation>Mobilne urządzenie wykorzystywane przez ratowników podczas akcji poszukiwawczej. Umożliwia określanie pozycji GPS, komunikację z systemem SARA, przeglądanie map oraz przesyłanie informacji o przebiegu działań.</documentation>
+      <documentation>Mobilne urządzenie wykorzystywane przez ratowników podczas akcji poszukiwawczej. Umożliwia określanie pozycji GPS, komunikację z systemem SARA, przeglądanie map oraz przesyłanie informacji o przebiegu działań.&#xD;
+&#xD;
+Węzeł mobilny obejmuje smartfon ratownika jako urządzenie sprzętowe, na którym działa środowisko mobilne systemu SARA.</documentation>
     </element>
-    <element xsi:type="archimate:SystemSoftware" name="Android" id="id-774b64aa8aae4e3aa3f5e3220ac38692"/>
+    <element xsi:type="archimate:SystemSoftware" name="Android" id="id-774b64aa8aae4e3aa3f5e3220ac38692">
+      <documentation>Węzeł mobilny zawiera system Android, który zarządza zasobami urządzenia i umożliwia uruchamianie aplikacji mobilnej SARA.</documentation>
+    </element>
     <element xsi:type="archimate:SystemSoftware" name="Linux" id="id-b353228c0cb841f794b6e017d965b752">
-      <documentation>Software	Środowisko umożliwiające uruchamianie usług serwerowych SARA. np. windows server / linux</documentation>
+      <documentation>Software	Środowisko umożliwiające uruchamianie usług serwerowych SARA. np. windows server / linux&#xD;
+</documentation>
     </element>
     <element xsi:type="archimate:CommunicationNetwork" name="Sieć Internet" id="id-1cc562c0e95c40adb35a2fe9e97bec34">
       <documentation>Infrastruktura komunikacyjna umożliwiająca przesyłanie danych pomiędzy aplikacjami mobilnymi ratowników, panelem koordynacyjnym oraz serwerem SARA.</documentation>
@@ -32,15 +40,43 @@
     </element>
     <element xsi:type="archimate:TechnologyService" name="Usługa lokalizacji GPS" id="id-8b744e7e0fb7425e8e7a7245ff5c36c8"/>
     <element xsi:type="archimate:Node" name="Węzeł mobilny" id="id-c8deb1640ee34d89bc3892f5c2af9659"/>
-    <element xsi:type="archimate:SystemSoftware" name="System zarządzania bazą danych" id="id-831627169a104bd295af30d7397aa393"/>
+    <element xsi:type="archimate:SystemSoftware" name="System zarządzania bazą danych" id="id-831627169a104bd295af30d7397aa393">
+      <documentation>Środowisko serwerowe obejmuje oprogramowanie zarządzające bazą danych, wykorzystywane do przechowywania i udostępniania danych systemu SARA.</documentation>
+    </element>
     <element xsi:type="archimate:Device" name="Kontroler drona" id="id-6698194bb8974533b0de463c6b1914d5">
       <documentation>Sterowanie dronem i odbieranie obrazu.</documentation>
     </element>
     <element xsi:type="archimate:Device" name="Dron poszukiwawczy" id="id-07b39210dc6240efa145e28d10760173">
       <documentation>Rozpoznanie terenu i wykonywanie zdjęć oraz nagrań.</documentation>
     </element>
-    <element xsi:type="archimate:Artifact" name="Pakiet aplikacji mobilnej SARA" id="id-bc381b76c8dd47f19bc0c3df217017ff"/>
+    <element xsi:type="archimate:Artifact" name="Pakiet aplikacji mobilnej SARA" id="id-bc381b76c8dd47f19bc0c3df217017ff">
+      <documentation>Pakiet aplikacji mobilnej SARA jest instalowany i uruchamiany na węźle mobilnym, który zapewnia środowisko sprzętowe i systemowe niezbędne do jej działania.</documentation>
+    </element>
     <element xsi:type="archimate:Device" name="Device" id="id-f044cdb0097649979f1f862659f31b0a"/>
+    <element xsi:type="archimate:CommunicationNetwork" name="Łączność radiowa" id="id-1a0af669476b49df9cf85f3b5ef1f7c8"/>
+    <element xsi:type="archimate:CommunicationNetwork" name="Łącze radiowe dron-kontroler" id="id-bc4f0c28027b4d48a0368598beed13ab"/>
+    <element xsi:type="archimate:TechnologyFunction" id="id-759067e160fe43a8924b65161e5bcbe7"/>
+    <element xsi:type="archimate:Artifact" name="Kopia zapasowa danych" id="id-2812bceece074d23811a14c29b525895">
+      <documentation>Przechowuje kopie danych systemu, umożliwiając ich odtworzenie po awarii.</documentation>
+    </element>
+    <element xsi:type="archimate:SystemSoftware" name="Serwer aplikacyjny" id="id-9dbabb43867042b699f6f9c3f8da167e">
+      <documentation>	Zapewnia środowisko uruchomieniowe dla serwerowej części SARA.</documentation>
+    </element>
+    <element xsi:type="archimate:TechnologyService" name="Zapora sieciowa Firewall" id="id-39f7064caf5d4a24a03e9c87b970efac">
+      <documentation>Chroni serwer przed nieautoryzowanym dostępem z sieci.</documentation>
+    </element>
+    <element xsi:type="archimate:Node" name="Środowisko chmurowe" id="id-c17f80a2507c4ec49b641b046502a6c1"/>
+    <element xsi:type="archimate:TechnologyService" name="Usługa przechowywania kopii zapasowych" id="id-45176e29cb9e493e8effc7334567cc6d"/>
+    <element xsi:type="archimate:TechnologyService" name="Usługa synchronizacji danych" id="id-23b43b7a15114cc5b9a140e7a9d85407">
+      <documentation>Umożliwia przesłanie danych z telefonu na serwer po odzyskaniu połączenia.&#xD;
+&#xD;
+Usługa synchronizacji danych udostępnia aplikacji mobilnej mechanizm przesyłania i aktualizowania danych pomiędzy urządzeniem ratownika a serwerem systemu SARA</documentation>
+    </element>
+    <element xsi:type="archimate:SystemSoftware" name="Zapora sieciowa (Firewall)" id="id-05b1dd67164f4dbb8ab7c1ebe2d8b191">
+      <documentation>Zapora sieciowa jest połączona z siecią Internet i kontroluje ruch przychodzący oraz wychodzący, zgodnie ze skonfigurowanymi regułami bezpieczeństwa.&#xD;
+&#xD;
+Firewall zabezpiecza dostęp do środowiska serwerowego, kontrolując ruch kierowany do serwera.</documentation>
+    </element>
   </folder>
   <folder name="Motivation" id="id-d432c9bab04b474ea3b72934ef797941" type="motivation">
     <element xsi:type="archimate:Stakeholder" name="Ochotnicza Grupa Poszukiwawczo-Ratownicza (GPR)" id="id-efedc27fd5a444d096281c0ebee43fe6">
@@ -107,7 +143,9 @@
     <element xsi:type="archimate:CompositionRelationship" id="id-50c715385157465cb5c429a1ec4b6e52" source="id-c8deb1640ee34d89bc3892f5c2af9659" target="id-ced6d39d05fc4ee0a98b13ea98842a8b"/>
     <element xsi:type="archimate:CompositionRelationship" id="id-84ffe35f8aa34430821d3598dbefb042" source="id-c8deb1640ee34d89bc3892f5c2af9659" target="id-774b64aa8aae4e3aa3f5e3220ac38692"/>
     <element xsi:type="archimate:AssignmentRelationship" id="id-eeab90995425461ca064dd1b14ed44bc" source="id-c8deb1640ee34d89bc3892f5c2af9659" target="id-8b744e7e0fb7425e8e7a7245ff5c36c8"/>
-    <element xsi:type="archimate:RealizationRelationship" id="id-173340ba6d2f427e8281fedbe8cb2e80" source="id-ded766cf777e486ab557a35aec134b90" target="id-aaea00365c7945d8b31b365ee69cd84e"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-173340ba6d2f427e8281fedbe8cb2e80" source="id-9dbabb43867042b699f6f9c3f8da167e" target="id-aaea00365c7945d8b31b365ee69cd84e">
+      <documentation>Serwer aplikacyjny realizuje usługę hostingu, zapewniając środowisko uruchomieniowe dla aplikacji.</documentation>
+    </element>
     <element xsi:type="archimate:CompositionRelationship" id="id-5e211a8f03cc4fd6b01b50efece59cd6" source="id-ded766cf777e486ab557a35aec134b90" target="id-831627169a104bd295af30d7397aa393"/>
     <element xsi:type="archimate:AccessRelationship" id="id-8d0167e516f04a7e9e759c7d467e5e69" source="id-c8deb1640ee34d89bc3892f5c2af9659" target="id-bc381b76c8dd47f19bc0c3df217017ff"/>
     <element xsi:type="archimate:AssociationRelationship" id="id-93396bf05a1740d292ee13d33847d037" source="id-efedc27fd5a444d096281c0ebee43fe6" target="id-890379facc06469c802f06f8e78e34b2"/>
@@ -132,63 +170,141 @@
     <element xsi:type="archimate:RealizationRelationship" id="id-c0a85f4edd5e4fb4afaafd52fcd45a8a" source="id-22ed5ea435d94191a21502d84d2a9dcb" target="id-22462036d622474c9196b7ba7c5df1de"/>
     <element xsi:type="archimate:RealizationRelationship" id="id-c7ad4cbf8af1438eb69d33ae5cef612c" source="id-22ed5ea435d94191a21502d84d2a9dcb" target="id-e78ec924494546d4b3dbb5142a8930ea"/>
     <element xsi:type="archimate:RealizationRelationship" id="id-ed17e11cbbe148ec9917434cd9acc3dd" source="id-36f501a45edc47c58f4cfea00d2816e7" target="id-e78ec924494546d4b3dbb5142a8930ea"/>
+    <element xsi:type="archimate:AssociationRelationship" id="id-4df92ece3f6347318438ad4cc59ada3d" source="id-1cc562c0e95c40adb35a2fe9e97bec34" target="id-ded766cf777e486ab557a35aec134b90"/>
+    <element xsi:type="archimate:AssociationRelationship" id="id-d2f07ea1b3ff4422b65345fed44ebc42" source="id-c8deb1640ee34d89bc3892f5c2af9659" target="id-1cc562c0e95c40adb35a2fe9e97bec34"/>
+    <element xsi:type="archimate:AssociationRelationship" id="id-d9502a62216c43b08abbf5828ea3d6c0" source="id-c68de823ecca4f1db7cf8f44c594bb56" target="id-1cc562c0e95c40adb35a2fe9e97bec34"/>
+    <element xsi:type="archimate:AssociationRelationship" id="id-9dc54d01ab8846f2bc1596230ebfa575" source="id-1a0af669476b49df9cf85f3b5ef1f7c8" target="id-d10cbd4204024842b6447448a5556100"/>
+    <element xsi:type="archimate:AssociationRelationship" id="id-97e6bd0d44eb4b7badf6e0d11af82c15" source="id-bc4f0c28027b4d48a0368598beed13ab" target="id-6698194bb8974533b0de463c6b1914d5"/>
+    <element xsi:type="archimate:AssociationRelationship" id="id-e7b44216b4a440e5884089885048f9f2" source="id-bc4f0c28027b4d48a0368598beed13ab" target="id-07b39210dc6240efa145e28d10760173"/>
+    <element xsi:type="archimate:ServingRelationship" id="id-685000bf4931417d881a66e9580f8c18" source="id-8b744e7e0fb7425e8e7a7245ff5c36c8" target="id-058d397d693a49c989ad31f5cc7b70ce"/>
+    <element xsi:type="archimate:ServingRelationship" id="id-93aaea22e7af48dbb832b2c46b3d0eb2" source="id-c8deb1640ee34d89bc3892f5c2af9659" target="id-058d397d693a49c989ad31f5cc7b70ce">
+      <documentation>Na telefonie ratownika jest zainstalowana aplikacja mobilna SARA</documentation>
+    </element>
+    <element xsi:type="archimate:RealizationRelationship" id="id-4b60758c564045d48ddb869c2e76c67e" source="id-774b64aa8aae4e3aa3f5e3220ac38692" target="id-8b744e7e0fb7425e8e7a7245ff5c36c8"/>
+    <element xsi:type="archimate:AccessRelationship" id="id-6ae9762b08924879819c3aba72e095da" source="id-ded766cf777e486ab557a35aec134b90" target="id-2812bceece074d23811a14c29b525895"/>
+    <element xsi:type="archimate:CompositionRelationship" id="id-73c26c947f8c4875b6bc4bf463b6b8d4" source="id-ded766cf777e486ab557a35aec134b90" target="id-9dbabb43867042b699f6f9c3f8da167e"/>
+    <element xsi:type="archimate:AccessRelationship" id="id-87fef7c6f2a94bcc9f6a8477d59c2674" source="id-c17f80a2507c4ec49b641b046502a6c1" target="id-2812bceece074d23811a14c29b525895"/>
+    <element xsi:type="archimate:AssignmentRelationship" id="id-1537e810106b4fc38759d72f0833c331" source="id-c17f80a2507c4ec49b641b046502a6c1" target="id-45176e29cb9e493e8effc7334567cc6d"/>
+    <element xsi:type="archimate:ServingRelationship" id="id-f85513f7261744d1b303d5ded1e59d1b" source="id-45176e29cb9e493e8effc7334567cc6d" target="id-ded766cf777e486ab557a35aec134b90"/>
+    <element xsi:type="archimate:AssociationRelationship" id="id-92635fe2148e47de87950be56c3707b2" source="id-ded766cf777e486ab557a35aec134b90" target="id-45176e29cb9e493e8effc7334567cc6d"/>
+    <element xsi:type="archimate:AssociationRelationship" id="id-67370abbd7f549549c8a658a694a9f99" source="id-45176e29cb9e493e8effc7334567cc6d" target="id-c17f80a2507c4ec49b641b046502a6c1"/>
+    <element xsi:type="archimate:ServingRelationship" id="id-8b14635c6244469a9f0a2c5c7ab56e1b" source="id-23b43b7a15114cc5b9a140e7a9d85407" target="id-c8deb1640ee34d89bc3892f5c2af9659">
+      <documentation>Usługa umożliwia aplikacji mobilnej przekazywanie danych zapisanych lokalnie na urządzeniu.</documentation>
+    </element>
+    <element xsi:type="archimate:ServingRelationship" id="id-68f035a9b0de4259b8f9629fe95a4d3d" source="id-23b43b7a15114cc5b9a140e7a9d85407" target="id-ded766cf777e486ab557a35aec134b90">
+      <documentation>Usługa dostarcza dane z urządzenia mobilnego do środowiska serwerowego systemu SARA po przywróceniu połączenia z Internetem.</documentation>
+    </element>
+    <element xsi:type="archimate:ServingRelationship" id="id-973649975371497e9adba5e31b669a62" source="id-23b43b7a15114cc5b9a140e7a9d85407" target="id-058d397d693a49c989ad31f5cc7b70ce"/>
+    <element xsi:type="archimate:ServingRelationship" id="id-53b10d3cdc544942b2e4b5097faa4dd9" source="id-aaea00365c7945d8b31b365ee69cd84e" target="id-058d397d693a49c989ad31f5cc7b70ce"/>
+    <element xsi:type="archimate:AssociationRelationship" id="id-829e1835c2144cdb82192b2e32cd65c9" source="id-1cc562c0e95c40adb35a2fe9e97bec34" target="id-05b1dd67164f4dbb8ab7c1ebe2d8b191">
+      <documentation>Zapora sieciowa jest połączona z siecią Internet i kontroluje ruch przychodzący oraz wychodzący, zgodnie ze skonfigurowanymi regułami bezpieczeństwa.</documentation>
+    </element>
+    <element xsi:type="archimate:AssociationRelationship" id="id-ff31f9af0acd428d80b386311ae6d147" source="id-05b1dd67164f4dbb8ab7c1ebe2d8b191" target="id-ded766cf777e486ab557a35aec134b90">
+      <documentation>Firewall zabezpiecza dostęp do środowiska serwerowego, kontrolując ruch kierowany do serwera.</documentation>
+    </element>
+    <element xsi:type="archimate:AssociationRelationship" id="id-c99965f38f82402fb2493aeb664f293d" source="id-1cc562c0e95c40adb35a2fe9e97bec34" target="id-23b43b7a15114cc5b9a140e7a9d85407"/>
   </folder>
   <folder name="Views" id="id-be17e90c2f434461800688cecc54283a" type="diagrams">
     <element xsi:type="archimate:ArchimateDiagramModel" name="Default View" id="id-a159b6a121474f0ea11e207d2e63cd6e">
       <child xsi:type="archimate:Group" id="id-2be30e4191fd4d50a840db36c632fc1c" name="Warstwa technologiczna" textAlignment="1" fillColor="#aafbc7">
-        <bounds x="36" y="2268" width="1645" height="649"/>
+        <bounds x="36" y="2268" width="1645" height="889"/>
         <child xsi:type="archimate:DiagramObject" id="id-fe365462b7af4fffafde41adcfe9a86e" archimateElement="id-c68de823ecca4f1db7cf8f44c594bb56">
-          <bounds x="144" y="219" width="97" height="49"/>
+          <bounds x="853" y="480" width="97" height="49"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-d637e1f917d74540aad7aa2b6929d927" source="id-fe365462b7af4fffafde41adcfe9a86e" target="id-76861617abd44425ae157e16512644eb" archimateRelationship="id-d9502a62216c43b08abbf5828ea3d6c0"/>
         </child>
-        <child xsi:type="archimate:DiagramObject" id="id-b457a8ca4f614d7183b493087ff3f5b4" archimateElement="id-ded766cf777e486ab557a35aec134b90">
-          <bounds x="396" y="228" width="265" height="328"/>
+        <child xsi:type="archimate:DiagramObject" id="id-b457a8ca4f614d7183b493087ff3f5b4" targetConnections="id-87f5e38345f94ddabe090db9f3b68e9c id-6116c6fe2e3a455b8b71fbbdf796b4ce" archimateElement="id-ded766cf777e486ab557a35aec134b90">
+          <bounds x="431" y="228" width="265" height="328"/>
           <sourceConnection xsi:type="archimate:Connection" id="id-1f47a9e65f0043cc85ecc2dff5351edd" source="id-b457a8ca4f614d7183b493087ff3f5b4" target="id-df5be27186714207ac0053d0d18f5bcf" archimateRelationship="id-dc032d8abd8b483eaa4bf9aa2eae8f7d"/>
-          <sourceConnection xsi:type="archimate:Connection" id="id-b04c87268d814e0f819dd02751be7a9a" source="id-b457a8ca4f614d7183b493087ff3f5b4" target="id-0e40c683a2eb4cb3809daa82472c598d" archimateRelationship="id-173340ba6d2f427e8281fedbe8cb2e80"/>
           <sourceConnection xsi:type="archimate:Connection" id="id-37f320224f5c41f7b7ea3b7531d0b597" source="id-b457a8ca4f614d7183b493087ff3f5b4" target="id-1dea9e2c7c51429c8d195f0de8b3796f" archimateRelationship="id-5e211a8f03cc4fd6b01b50efece59cd6"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-0ccd81ae43104eb6adc9de9d0e72d9e2" source="id-b457a8ca4f614d7183b493087ff3f5b4" target="id-b8ef70bbfbc04504854ab9dbad003c68" archimateRelationship="id-73c26c947f8c4875b6bc4bf463b6b8d4"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-608aa7e6a021450b8b8baa909d132d01" source="id-b457a8ca4f614d7183b493087ff3f5b4" target="id-1625a3c001724daf9709047980b96727" archimateRelationship="id-92635fe2148e47de87950be56c3707b2"/>
           <child xsi:type="archimate:DiagramObject" id="id-df5be27186714207ac0053d0d18f5bcf" targetConnections="id-1f47a9e65f0043cc85ecc2dff5351edd" archimateElement="id-b353228c0cb841f794b6e017d965b752">
             <bounds x="60" y="24" width="120" height="25"/>
           </child>
           <child xsi:type="archimate:DiagramObject" id="id-1dea9e2c7c51429c8d195f0de8b3796f" targetConnections="id-37f320224f5c41f7b7ea3b7531d0b597" archimateElement="id-831627169a104bd295af30d7397aa393">
-            <bounds x="60" y="96" width="120" height="55"/>
+            <bounds x="60" y="60" width="120" height="55"/>
+          </child>
+          <child xsi:type="archimate:DiagramObject" id="id-b8ef70bbfbc04504854ab9dbad003c68" targetConnections="id-0ccd81ae43104eb6adc9de9d0e72d9e2" archimateElement="id-9dbabb43867042b699f6f9c3f8da167e">
+            <bounds x="60" y="120" width="120" height="55"/>
+            <sourceConnection xsi:type="archimate:Connection" id="id-b04c87268d814e0f819dd02751be7a9a" source="id-b8ef70bbfbc04504854ab9dbad003c68" target="id-0e40c683a2eb4cb3809daa82472c598d" archimateRelationship="id-173340ba6d2f427e8281fedbe8cb2e80"/>
           </child>
         </child>
-        <child xsi:type="archimate:DiagramObject" id="id-100b929dd806494a8a7ea4459b8d55b3" archimateElement="id-d10cbd4204024842b6447448a5556100">
-          <bounds x="851" y="216" width="121" height="55"/>
+        <child xsi:type="archimate:DiagramObject" id="id-100b929dd806494a8a7ea4459b8d55b3" targetConnections="id-23c47430607341148c6abfe819162f11" archimateElement="id-d10cbd4204024842b6447448a5556100">
+          <bounds x="216" y="516" width="121" height="55"/>
         </child>
-        <child xsi:type="archimate:DiagramObject" id="id-76861617abd44425ae157e16512644eb" archimateElement="id-1cc562c0e95c40adb35a2fe9e97bec34">
-          <bounds x="852" y="364" width="120" height="55"/>
+        <child xsi:type="archimate:DiagramObject" id="id-76861617abd44425ae157e16512644eb" targetConnections="id-d2742a58d8bc4e3aaefbc011ba098ab3 id-d637e1f917d74540aad7aa2b6929d927" archimateElement="id-1cc562c0e95c40adb35a2fe9e97bec34">
+          <bounds x="876" y="364" width="120" height="55"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-801e14eb29c94b989e7369f43cff64c3" source="id-76861617abd44425ae157e16512644eb" target="id-bd49ee66e16f484eabffe718a693d10c" archimateRelationship="id-829e1835c2144cdb82192b2e32cd65c9"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-4441419ffc3944bd8bfb3a9be7d95110" source="id-76861617abd44425ae157e16512644eb" target="id-89548478e0f64b6d9c0568927a5c32e5" archimateRelationship="id-c99965f38f82402fb2493aeb664f293d"/>
         </child>
         <child xsi:type="archimate:DiagramObject" id="id-0e40c683a2eb4cb3809daa82472c598d" targetConnections="id-b04c87268d814e0f819dd02751be7a9a" archimateElement="id-aaea00365c7945d8b31b365ee69cd84e">
-          <bounds x="504" y="60" width="120" height="55"/>
+          <bounds x="204" y="348" width="120" height="55"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-b20043b4ae1140839786f7fd8dc5ebd2" source="id-0e40c683a2eb4cb3809daa82472c598d" target="id-945cc89889fd4ec6bed8e93def4ce4a6" archimateRelationship="id-53b10d3cdc544942b2e4b5097faa4dd9"/>
         </child>
-        <child xsi:type="archimate:DiagramObject" id="id-9cb16584a16846e9a1def257c8129850" archimateElement="id-c8deb1640ee34d89bc3892f5c2af9659">
-          <bounds x="1190" y="132" width="144" height="235"/>
+        <child xsi:type="archimate:DiagramObject" id="id-9cb16584a16846e9a1def257c8129850" targetConnections="id-9c98e5979f3d42b0973655e33eed59d6" archimateElement="id-c8deb1640ee34d89bc3892f5c2af9659">
+          <bounds x="1164" y="186" width="144" height="205"/>
           <sourceConnection xsi:type="archimate:Connection" id="id-11e3344be0ef45bd9a0dd19bbbb5e02c" source="id-9cb16584a16846e9a1def257c8129850" target="id-ed53a45440964bbdb53077df5c520355" archimateRelationship="id-50c715385157465cb5c429a1ec4b6e52"/>
           <sourceConnection xsi:type="archimate:Connection" id="id-b46db2963adc45e4be77b97aa9a0e8d0" source="id-9cb16584a16846e9a1def257c8129850" target="id-2687f2a1ffe7420abf879e8ed40a67cb" archimateRelationship="id-84ffe35f8aa34430821d3598dbefb042"/>
-          <sourceConnection xsi:type="archimate:Connection" id="id-842b63d81a36445fa5df7a3a8c1aa788" source="id-9cb16584a16846e9a1def257c8129850" target="id-5189d773825449c4bd2e53ccc8e3b26a" archimateRelationship="id-eeab90995425461ca064dd1b14ed44bc"/>
           <sourceConnection xsi:type="archimate:Connection" id="id-600e17817ce24f5e830340110baedbf6" source="id-9cb16584a16846e9a1def257c8129850" target="id-7fc96fb68654453fbc8c94f17d218716" archimateRelationship="id-8d0167e516f04a7e9e759c7d467e5e69"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-d2742a58d8bc4e3aaefbc011ba098ab3" source="id-9cb16584a16846e9a1def257c8129850" target="id-76861617abd44425ae157e16512644eb" archimateRelationship="id-d2f07ea1b3ff4422b65345fed44ebc42"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-047d13d3739143a8bc4d0736ce544677" source="id-9cb16584a16846e9a1def257c8129850" target="id-945cc89889fd4ec6bed8e93def4ce4a6" archimateRelationship="id-93aaea22e7af48dbb832b2c46b3d0eb2"/>
           <child xsi:type="archimate:DiagramObject" id="id-ed53a45440964bbdb53077df5c520355" targetConnections="id-11e3344be0ef45bd9a0dd19bbbb5e02c" archimateElement="id-ced6d39d05fc4ee0a98b13ea98842a8b">
             <bounds x="12" y="24" width="120" height="49"/>
           </child>
           <child xsi:type="archimate:DiagramObject" id="id-2687f2a1ffe7420abf879e8ed40a67cb" targetConnections="id-b46db2963adc45e4be77b97aa9a0e8d0" archimateElement="id-774b64aa8aae4e3aa3f5e3220ac38692">
             <bounds x="12" y="84" width="120" height="25"/>
-          </child>
-          <child xsi:type="archimate:DiagramObject" id="id-5189d773825449c4bd2e53ccc8e3b26a" targetConnections="id-842b63d81a36445fa5df7a3a8c1aa788" archimateElement="id-8b744e7e0fb7425e8e7a7245ff5c36c8">
-            <bounds x="12" y="120" width="120" height="37"/>
+            <sourceConnection xsi:type="archimate:Connection" id="id-b32e0dece8dd4bc182dc89ced00d8c71" source="id-2687f2a1ffe7420abf879e8ed40a67cb" target="id-5189d773825449c4bd2e53ccc8e3b26a" archimateRelationship="id-4b60758c564045d48ddb869c2e76c67e"/>
           </child>
           <child xsi:type="archimate:DiagramObject" id="id-7fc96fb68654453fbc8c94f17d218716" targetConnections="id-600e17817ce24f5e830340110baedbf6" archimateElement="id-bc381b76c8dd47f19bc0c3df217017ff">
-            <bounds x="12" y="168" width="120" height="55"/>
+            <bounds x="12" y="120" width="120" height="55"/>
           </child>
         </child>
-        <child xsi:type="archimate:DiagramObject" id="id-f430c6e78b924ee293b1f94a537dd299" archimateElement="id-6698194bb8974533b0de463c6b1914d5">
-          <bounds x="1020" y="455" width="120" height="55"/>
+        <child xsi:type="archimate:DiagramObject" id="id-f430c6e78b924ee293b1f94a537dd299" targetConnections="id-1317c69464594080a7702ecaeb06f30d" archimateElement="id-6698194bb8974533b0de463c6b1914d5">
+          <bounds x="1020" y="462" width="120" height="55"/>
         </child>
-        <child xsi:type="archimate:DiagramObject" id="id-2ee9bf1adf454fffa2c043e187bede0b" archimateElement="id-07b39210dc6240efa145e28d10760173">
-          <bounds x="1200" y="527" width="134" height="55"/>
+        <child xsi:type="archimate:DiagramObject" id="id-2ee9bf1adf454fffa2c043e187bede0b" targetConnections="id-8491b8176f7e4ae496414c55c4b38525" archimateElement="id-07b39210dc6240efa145e28d10760173">
+          <bounds x="1392" y="462" width="134" height="55"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-5189d773825449c4bd2e53ccc8e3b26a" targetConnections="id-b32e0dece8dd4bc182dc89ced00d8c71" archimateElement="id-8b744e7e0fb7425e8e7a7245ff5c36c8">
+          <bounds x="1368" y="264" width="120" height="37"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-b9cf7b1f107443c7b62cbed601c3be4c" source="id-5189d773825449c4bd2e53ccc8e3b26a" target="id-945cc89889fd4ec6bed8e93def4ce4a6" archimateRelationship="id-685000bf4931417d881a66e9580f8c18"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-22d8764f7c5947809c6bb95d6d76bd41" archimateElement="id-1a0af669476b49df9cf85f3b5ef1f7c8">
+          <bounds x="48" y="516" width="120" height="55"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-23c47430607341148c6abfe819162f11" source="id-22d8764f7c5947809c6bb95d6d76bd41" target="id-100b929dd806494a8a7ea4459b8d55b3" archimateRelationship="id-9dc54d01ab8846f2bc1596230ebfa575"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-348e1f12f75641bbaae7f0434aa3aebe" archimateElement="id-bc4f0c28027b4d48a0368598beed13ab">
+          <bounds x="1200" y="462" width="132" height="55"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-1317c69464594080a7702ecaeb06f30d" source="id-348e1f12f75641bbaae7f0434aa3aebe" target="id-f430c6e78b924ee293b1f94a537dd299" archimateRelationship="id-97e6bd0d44eb4b7badf6e0d11af82c15"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-8491b8176f7e4ae496414c55c4b38525" source="id-348e1f12f75641bbaae7f0434aa3aebe" target="id-2ee9bf1adf454fffa2c043e187bede0b" archimateRelationship="id-e7b44216b4a440e5884089885048f9f2"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-f82e3737f7f44200bb51b65efa7a36fb" targetConnections="id-aa7aa6a2c8c54346ae4569fea0512474" archimateElement="id-c17f80a2507c4ec49b641b046502a6c1">
+          <bounds x="515" y="732" width="193" height="97"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-13d37b939bc14b15a40bd8914767245b" source="id-f82e3737f7f44200bb51b65efa7a36fb" target="id-d5bae7894f264a3c8f772c4cc68d6250" archimateRelationship="id-87fef7c6f2a94bcc9f6a8477d59c2674"/>
+          <child xsi:type="archimate:DiagramObject" id="id-d5bae7894f264a3c8f772c4cc68d6250" targetConnections="id-13d37b939bc14b15a40bd8914767245b" archimateElement="id-2812bceece074d23811a14c29b525895">
+            <bounds x="36" y="36" width="120" height="55"/>
+          </child>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-1625a3c001724daf9709047980b96727" targetConnections="id-608aa7e6a021450b8b8baa909d132d01" archimateElement="id-45176e29cb9e493e8effc7334567cc6d">
+          <bounds x="528" y="624" width="168" height="55"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-aa7aa6a2c8c54346ae4569fea0512474" source="id-1625a3c001724daf9709047980b96727" target="id-f82e3737f7f44200bb51b65efa7a36fb" archimateRelationship="id-67370abbd7f549549c8a658a694a9f99"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-89548478e0f64b6d9c0568927a5c32e5" targetConnections="id-4441419ffc3944bd8bfb3a9be7d95110" archimateElement="id-23b43b7a15114cc5b9a140e7a9d85407">
+          <bounds x="876" y="246" width="120" height="55"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-9c98e5979f3d42b0973655e33eed59d6" source="id-89548478e0f64b6d9c0568927a5c32e5" target="id-9cb16584a16846e9a1def257c8129850" archimateRelationship="id-8b14635c6244469a9f0a2c5c7ab56e1b"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-87f5e38345f94ddabe090db9f3b68e9c" source="id-89548478e0f64b6d9c0568927a5c32e5" target="id-b457a8ca4f614d7183b493087ff3f5b4" archimateRelationship="id-68f035a9b0de4259b8f9629fe95a4d3d"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-cf7a806e13b54de392db5b04ef91dd16" source="id-89548478e0f64b6d9c0568927a5c32e5" target="id-945cc89889fd4ec6bed8e93def4ce4a6" archimateRelationship="id-973649975371497e9adba5e31b669a62"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-bd49ee66e16f484eabffe718a693d10c" targetConnections="id-801e14eb29c94b989e7369f43cff64c3" archimateElement="id-05b1dd67164f4dbb8ab7c1ebe2d8b191">
+          <bounds x="732" y="357" width="109" height="37"/>
+          <sourceConnection xsi:type="archimate:Connection" id="id-6116c6fe2e3a455b8b71fbbdf796b4ce" source="id-bd49ee66e16f484eabffe718a693d10c" target="id-b457a8ca4f614d7183b493087ff3f5b4" archimateRelationship="id-ff31f9af0acd428d80b386311ae6d147"/>
         </child>
       </child>
       <child xsi:type="archimate:Group" id="id-3c67c44d778041cd863988f66deb5ce3" name="Warstwa aplikacji" textAlignment="1" fillColor="#8affc5">
         <bounds x="36" y="1704" width="1645" height="541"/>
+        <child xsi:type="archimate:DiagramObject" id="id-945cc89889fd4ec6bed8e93def4ce4a6" targetConnections="id-047d13d3739143a8bc4d0736ce544677 id-b9cf7b1f107443c7b62cbed601c3be4c id-cf7a806e13b54de392db5b04ef91dd16 id-b20043b4ae1140839786f7fd8dc5ebd2" archimateElement="id-058d397d693a49c989ad31f5cc7b70ce">
+          <bounds x="252" y="300" width="1285" height="151"/>
+        </child>
       </child>
       <child xsi:type="archimate:Group" id="id-b0cecff46c5d406fa9ce839869adde93" name="Warstwa motywacyjna" textAlignment="1" fillColor="#8080c0">
         <bounds x="36" width="1645" height="865"/>
