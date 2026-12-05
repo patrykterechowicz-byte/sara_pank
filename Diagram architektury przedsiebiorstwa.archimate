@@ -5,6 +5,14 @@
     <element xsi:type="archimate:BusinessProcess" name="Planowanie akcji poszukiwawczej" id="id-708bf315a7eb4dc8b40713549308a757"/>
     <element xsi:type="archimate:BusinessProcess" name="Koordynowanie działań ratowników" id="id-4f20d7dd730b40bebb584e1bcdb40407"/>
     <element xsi:type="archimate:BusinessProcess" name="Prowadzenie akcji poszukiwawczo-ratowniczej" id="id-81d1aede439940ba8199227a8a26f535"/>
+    <element xsi:type="archimate:BusinessActor" name="Policja" id="id-83758ab7c56649189451223682857c04"/>
+    <element xsi:type="archimate:BusinessCollaboration" name="Business Collaboration" id="id-9636fd0acf224e7d8ab31e9c391e2b28"/>
+    <element xsi:type="archimate:BusinessActor" name="GPR" id="id-6ed15af4337f4af6bbde2483a629ef54"/>
+    <element xsi:type="archimate:BusinessRole" name="Właściciel" id="id-4e8ec76a86984852bba0a6ca1ae97f52"/>
+    <element xsi:type="archimate:BusinessRole" name="Wsparcie biznesowe" id="id-960d2da9da8840b0932bc0010f38572e"/>
+    <element xsi:type="archimate:BusinessObject" name="Ślady GPS" id="id-526dd37882154a8f9a93099759d8c39e"/>
+    <element xsi:type="archimate:BusinessObject" name="Raport z akcji poszukiwawczo-ratowniczej" id="id-36e6db507a6d456393c27840a788304f"/>
+    <element xsi:type="archimate:BusinessRole" name="Planista" id="id-8c02b5b102bb4300ab99eb23da9983a8"/>
   </folder>
   <folder name="Application" id="id-3a39efe5d7db457990f9e29ea1e2b5a7" type="application">
     <element xsi:type="archimate:ApplicationComponent" id="id-01463e61378f400fa77c0fa61fe36ce1"/>
@@ -248,6 +256,7 @@ Firewall zabezpiecza dostęp do środowiska serwerowego, kontrolując ruch kiero
     <element xsi:type="archimate:AccessRelationship" id="id-1b0e45a776cc4c118f0e8435fc9c5562" source="id-058d397d693a49c989ad31f5cc7b70ce" target="id-b0051bfc5732432ea282f65785812aba" accessType="3"/>
     <element xsi:type="archimate:AccessRelationship" id="id-5f214fe4733042ff896975a7964c7e1e" source="id-058d397d693a49c989ad31f5cc7b70ce" target="id-af6a0124d6664654b8b83b7f3f304488" accessType="3"/>
     <element xsi:type="archimate:AccessRelationship" id="id-11da403406474fa9875c837a63e65b94" source="id-058d397d693a49c989ad31f5cc7b70ce" target="id-66d25b4ff5ef45f392cd6479f37307ef" accessType="3"/>
+    <element xsi:type="archimate:AssignmentRelationship" id="id-de5d1362df614f67b9605252ce06044b" source="id-83758ab7c56649189451223682857c04" target="id-81d1aede439940ba8199227a8a26f535"/>
   </folder>
   <folder name="Views" id="id-be17e90c2f434461800688cecc54283a" type="diagrams">
     <element xsi:type="archimate:ArchimateDiagramModel" name="Default View" id="id-a159b6a121474f0ea11e207d2e63cd6e">
@@ -328,7 +337,7 @@ Firewall zabezpiecza dostęp do środowiska serwerowego, kontrolując ruch kiero
           <bounds x="515" y="732" width="193" height="97"/>
           <sourceConnection xsi:type="archimate:Connection" id="id-13d37b939bc14b15a40bd8914767245b" source="id-f82e3737f7f44200bb51b65efa7a36fb" target="id-d5bae7894f264a3c8f772c4cc68d6250" archimateRelationship="id-87fef7c6f2a94bcc9f6a8477d59c2674"/>
           <child xsi:type="archimate:DiagramObject" id="id-d5bae7894f264a3c8f772c4cc68d6250" targetConnections="id-13d37b939bc14b15a40bd8914767245b" archimateElement="id-2812bceece074d23811a14c29b525895">
-            <bounds x="36" y="36" width="120" height="55"/>
+            <bounds x="36" y="24" width="120" height="55"/>
           </child>
         </child>
         <child xsi:type="archimate:DiagramObject" id="id-1625a3c001724daf9709047980b96727" targetConnections="id-608aa7e6a021450b8b8baa909d132d01" archimateElement="id-45176e29cb9e493e8effc7334567cc6d">
@@ -342,8 +351,12 @@ Firewall zabezpiecza dostęp do środowiska serwerowego, kontrolując ruch kiero
           <sourceConnection xsi:type="archimate:Connection" id="id-cf7a806e13b54de392db5b04ef91dd16" source="id-89548478e0f64b6d9c0568927a5c32e5" target="id-945cc89889fd4ec6bed8e93def4ce4a6" archimateRelationship="id-973649975371497e9adba5e31b669a62"/>
         </child>
         <child xsi:type="archimate:DiagramObject" id="id-bd49ee66e16f484eabffe718a693d10c" targetConnections="id-801e14eb29c94b989e7369f43cff64c3" archimateElement="id-05b1dd67164f4dbb8ab7c1ebe2d8b191">
-          <bounds x="732" y="357" width="109" height="37"/>
+          <bounds x="732" y="357" width="109" height="61"/>
           <sourceConnection xsi:type="archimate:Connection" id="id-6116c6fe2e3a455b8b71fbbdf796b4ce" source="id-bd49ee66e16f484eabffe718a693d10c" target="id-b457a8ca4f614d7183b493087ff3f5b4" archimateRelationship="id-ff31f9af0acd428d80b386311ae6d147"/>
+        </child>
+        <child xsi:type="archimate:Note" id="id-b53fe5c228ad463fb9d1c135b02fc226" textAlignment="1">
+          <bounds x="1248" y="555" width="278" height="70"/>
+          <content>Czy dron jest elementem technicznym systemu SARA? Jeśli uwzględnimy logowanie GPS drona wtedy tak. PT</content>
         </child>
       </child>
       <child xsi:type="archimate:Group" id="id-3c67c44d778041cd863988f66deb5ce3" name="Warstwa aplikacji" textAlignment="1" fillColor="#8affc5">
@@ -421,7 +434,7 @@ Firewall zabezpiecza dostęp do środowiska serwerowego, kontrolując ruch kiero
       <child xsi:type="archimate:Group" id="id-b0cecff46c5d406fa9ce839869adde93" name="Warstwa motywacyjna" textAlignment="1" fillColor="#8080c0">
         <bounds x="36" width="1645" height="865"/>
         <child xsi:type="archimate:DiagramObject" id="id-6005e722186c496f9b4f720d8e06f0ae" targetConnections="id-d495043134c24348aacbf049551b5597 id-a60b13365e27462994e736f9fd61fa57" archimateElement="id-efedc27fd5a444d096281c0ebee43fe6">
-          <bounds x="564" y="96" width="145" height="71"/>
+          <bounds x="570" y="78" width="145" height="89"/>
         </child>
         <child xsi:type="archimate:DiagramObject" id="id-4d98d2aab97744e5ad6fce4f603374b6" targetConnections="id-c3d748d6763a47848b8d073cdd04f151" archimateElement="id-bb1706a0de014821b0233dfb3ea6f0d5">
           <bounds x="876" y="309" width="131" height="73"/>
@@ -458,7 +471,7 @@ Firewall zabezpiecza dostęp do środowiska serwerowego, kontrolując ruch kiero
           <sourceConnection xsi:type="archimate:Connection" id="id-695fc5b0b38f4efa82c637472cdd2386" source="id-0d3cf21b83cd4387b26daf82b2f1384e" target="id-5a1656d3c2a94d7eb792d88a84fb12e3" archimateRelationship="id-3bbb6afec8614b57b786297aa8d1bff9"/>
         </child>
         <child xsi:type="archimate:DiagramObject" id="id-12a7af84ef1d4ff29d81b6dab055af9d" archimateElement="id-7edb65aa6af14d0d9f9008e120a7fb00">
-          <bounds x="1044" y="533" width="139" height="70"/>
+          <bounds x="1050" y="534" width="169" height="67"/>
           <sourceConnection xsi:type="archimate:Connection" id="id-693d63864509454a815e001e2c5b3896" source="id-12a7af84ef1d4ff29d81b6dab055af9d" target="id-8d492ecfe7974b84ace6a8ea35024fd3" archimateRelationship="id-f749a1eaa8974d93a7479f97e7200f69"/>
         </child>
         <child xsi:type="archimate:DiagramObject" id="id-8d492ecfe7974b84ace6a8ea35024fd3" targetConnections="id-693d63864509454a815e001e2c5b3896" archimateElement="id-36f501a45edc47c58f4cfea00d2816e7">
@@ -474,10 +487,10 @@ Firewall zabezpiecza dostęp do środowiska serwerowego, kontrolując ruch kiero
           <sourceConnection xsi:type="archimate:Connection" id="id-f3c795737fd94231a025f4d85532763c" source="id-e3192902dcc94a91b272f3907790c688" target="id-c54aaff5c07f44e4b0b9f4856719428a" archimateRelationship="id-163c586f70be4bf889a3755979a9fd0b"/>
         </child>
         <child xsi:type="archimate:DiagramObject" id="id-087614aa47b6454ba574dc75f44115b8" targetConnections="id-554bec7c9597429bb9808370f8fe2ea6" archimateElement="id-300bf20fe35745168769274ed2a90cd0">
-          <bounds x="1380" y="264" width="157" height="103"/>
+          <bounds x="1380" y="264" width="181" height="103"/>
         </child>
         <child xsi:type="archimate:DiagramObject" id="id-98315d198d8e4406995cff56ce8f0d85" archimateElement="id-a981654816944f8f94fad4b326a7a02f">
-          <bounds x="1236" y="48" width="136" height="99"/>
+          <bounds x="1236" y="48" width="193" height="97"/>
         </child>
         <child xsi:type="archimate:DiagramObject" id="id-e43ed38014824cb2982fa2ccbb3df7e8" targetConnections="id-349b43ecd2354324827ace3cabf2c32d" archimateElement="id-8cd8f89e18014f2f8449e66a164d1bbe">
           <bounds x="454" y="306" width="160" height="80"/>
@@ -516,7 +529,7 @@ Firewall zabezpiecza dostęp do środowiska serwerowego, kontrolując ruch kiero
         </child>
       </child>
       <child xsi:type="archimate:Group" id="id-1d7f2cf3cb7c48aa91af4266aaaf112e" name="Warstwa biznesowa" textAlignment="1" fillColor="#ffff80">
-        <bounds x="36" y="876" width="1645" height="733"/>
+        <bounds x="36" y="876" width="1645" height="781"/>
         <child xsi:type="archimate:DiagramObject" id="id-4af8453acf1c42d08bbfb8b6712970e7" archimateElement="id-708bf315a7eb4dc8b40713549308a757">
           <bounds x="72" y="48" width="745" height="193"/>
         </child>
@@ -624,6 +637,44 @@ Firewall zabezpiecza dostęp do środowiska serwerowego, kontrolując ruch kiero
           <bounds x="1116" y="205" width="185" height="60"/>
           <content>Nie wiem czy principia muszą byc połączone z czymś&#xD;
 </content>
+        </child>
+      </child>
+    </element>
+    <element xsi:type="archimate:ArchimateDiagramModel" name="Business View" id="id-51abe2a14dba427f96c26227a46402c7">
+      <child xsi:type="archimate:Group" id="id-bb56ea5e00264a27aa4758fff705e2c5" name="Warstwa biznesowa" textAlignment="1" fillColor="#ffff80">
+        <bounds y="108" width="1645" height="781"/>
+        <child xsi:type="archimate:DiagramObject" id="id-c6f7c2103f954c04910baf924b2bda7d" archimateElement="id-708bf315a7eb4dc8b40713549308a757">
+          <bounds x="492" y="420" width="349" height="49"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-9215b604b78541fa8bf54f1bb258dff8" archimateElement="id-4f20d7dd730b40bebb584e1bcdb40407">
+          <bounds x="659" y="492" width="277" height="49"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-3152939cc3b94e1a8d77473309213cea" archimateElement="id-81d1aede439940ba8199227a8a26f535">
+          <bounds x="384" y="319" width="229" height="61"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-510c074ab0d44720ac8dbc4f29e5a569" archimateElement="id-83758ab7c56649189451223682857c04">
+          <bounds x="192" y="60" width="120" height="55"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-bac9b9138ae14bc18ec33896c3033b66" archimateElement="id-9636fd0acf224e7d8ab31e9c391e2b28">
+          <bounds x="559" y="60" width="120" height="55"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-286b828852fd47758617922753ef48b7" archimateElement="id-6ed15af4337f4af6bbde2483a629ef54">
+          <bounds x="912" y="59" width="120" height="55"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-374845d68fa646ccb23c4670c00062c4" archimateElement="id-4e8ec76a86984852bba0a6ca1ae97f52">
+          <bounds x="384" y="48" width="120" height="58"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-0c5509770e5d4a6682d4d52688b55a9d" archimateElement="id-960d2da9da8840b0932bc0010f38572e">
+          <bounds x="744" y="59" width="130" height="55"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-3ab8508b642a45bdad713dcc48c8f1c3" archimateElement="id-526dd37882154a8f9a93099759d8c39e">
+          <bounds x="1058" y="288" width="143" height="55"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-1fbafdb6e2b8480d85f869527456db4d" archimateElement="id-36e6db507a6d456393c27840a788304f">
+          <bounds x="1057" y="379" width="144" height="78"/>
+        </child>
+        <child xsi:type="archimate:DiagramObject" id="id-e960f0c2496645ee864464cb80ebcd41" archimateElement="id-8c02b5b102bb4300ab99eb23da9983a8">
+          <bounds x="816" y="180" width="120" height="34"/>
         </child>
       </child>
     </element>
