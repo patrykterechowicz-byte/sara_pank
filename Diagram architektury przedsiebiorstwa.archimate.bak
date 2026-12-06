@@ -644,13 +644,13 @@ Firewall zabezpiecza dostęp do środowiska serwerowego, kontrolując ruch kiero
       <child xsi:type="archimate:Group" id="id-bb56ea5e00264a27aa4758fff705e2c5" name="Warstwa biznesowa" textAlignment="1" fillColor="#ffff80">
         <bounds y="108" width="1645" height="781"/>
         <child xsi:type="archimate:DiagramObject" id="id-c6f7c2103f954c04910baf924b2bda7d" archimateElement="id-708bf315a7eb4dc8b40713549308a757">
-          <bounds x="456" y="432" width="349" height="49"/>
+          <bounds x="492" y="420" width="349" height="49"/>
         </child>
         <child xsi:type="archimate:DiagramObject" id="id-9215b604b78541fa8bf54f1bb258dff8" archimateElement="id-4f20d7dd730b40bebb584e1bcdb40407">
-          <bounds x="480" y="540" width="277" height="49"/>
+          <bounds x="659" y="492" width="277" height="49"/>
         </child>
         <child xsi:type="archimate:DiagramObject" id="id-3152939cc3b94e1a8d77473309213cea" archimateElement="id-81d1aede439940ba8199227a8a26f535">
-          <bounds x="559" y="264" width="229" height="61"/>
+          <bounds x="384" y="319" width="229" height="61"/>
         </child>
         <child xsi:type="archimate:DiagramObject" id="id-510c074ab0d44720ac8dbc4f29e5a569" archimateElement="id-83758ab7c56649189451223682857c04">
           <bounds x="192" y="60" width="120" height="55"/>
@@ -674,7 +674,11 @@ Firewall zabezpiecza dostęp do środowiska serwerowego, kontrolując ruch kiero
           <bounds x="1057" y="379" width="144" height="78"/>
         </child>
         <child xsi:type="archimate:DiagramObject" id="id-e960f0c2496645ee864464cb80ebcd41" archimateElement="id-8c02b5b102bb4300ab99eb23da9983a8">
-          <bounds x="812" y="195" width="120" height="34"/>
+          <bounds x="816" y="180" width="120" height="34"/>
+        </child>
+        <child xsi:type="archimate:Note" id="id-94289cc72ba14b74aec9052eeb9614b7" textAlignment="1">
+          <bounds x="1336" y="113" width="185" height="80"/>
+          <content>Dodać elementy SDLC</content>
         </child>
       </child>
     </element>

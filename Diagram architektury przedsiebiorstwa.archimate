@@ -133,7 +133,7 @@ Firewall zabezpiecza dostęp do środowiska serwerowego, kontrolując ruch kiero
     <element xsi:type="archimate:Stakeholder" name="Podmioty finansujące" id="id-861c8d3b9b71493f9f71cfbb313c0dc9">
       <documentation>Zapewniają środki finansowe na utrzymanie systemu.</documentation>
     </element>
-    <element xsi:type="archimate:Stakeholder" name="Wolontariusze" id="id-bb4bb5bef72749ea81f46939c659aee4">
+    <element xsi:type="archimate:Stakeholder" name="Wolontariusze (developerzy)" id="id-bb4bb5bef72749ea81f46939c659aee4">
       <documentation>Rozwijają i utrzymują oprogramowanie SARA.</documentation>
     </element>
     <element xsi:type="archimate:Stakeholder" name="Stakeholder" id="id-27bf072d0a5340599876e8a07faa169f"/>
@@ -675,6 +675,10 @@ Firewall zabezpiecza dostęp do środowiska serwerowego, kontrolując ruch kiero
         </child>
         <child xsi:type="archimate:DiagramObject" id="id-e960f0c2496645ee864464cb80ebcd41" archimateElement="id-8c02b5b102bb4300ab99eb23da9983a8">
           <bounds x="816" y="180" width="120" height="34"/>
+        </child>
+        <child xsi:type="archimate:Note" id="id-94289cc72ba14b74aec9052eeb9614b7" textAlignment="1">
+          <bounds x="1336" y="113" width="185" height="80"/>
+          <content>Dodać elementy SDLC</content>
         </child>
       </child>
     </element>
