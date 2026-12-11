@@ -2,6 +2,11 @@
 <bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_04nksk8" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.54.0" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.10.0">
   <bpmn:collaboration id="Collaboration_1phi8ev">
     <bpmn:participant id="Participant_1rko2zx" name="Policja" processRef="Process_0o4yfo5" />
+    <bpmn:participant id="Participant_120rd2o" name="GPR" processRef="Process_0uloops" />
+    <bpmn:messageFlow id="Flow_1q8yst8" sourceRef="Event_1hl32ah" targetRef="Event_GPR_Start" />
+    <bpmn:messageFlow id="MF_Dostepnosc" sourceRef="Event_GPR_Dostepnosc" targetRef="Event_Pol_Dostepnosc" />
+    <bpmn:messageFlow id="MF_Odwolanie" sourceRef="Event_Pol_Odwolanie" targetRef="Event_GPR_Odwolanie" />
+    <bpmn:messageFlow id="MF_Kierownictwo" sourceRef="Event_Pol_Kierownictwo" targetRef="Event_GPR_Kierownictwo" />
   </bpmn:collaboration>
   <bpmn:process id="Process_0o4yfo5" isExecutable="true">
     <bpmn:laneSet id="LaneSet_0vhizik" />
@@ -12,7 +17,7 @@
       <bpmn:incoming>Flow_05doxs7</bpmn:incoming>
       <bpmn:outgoing>Flow_1krghux</bpmn:outgoing>
     </bpmn:task>
-    <bpmn:exclusiveGateway id="Gateway_1dgy78w">
+    <bpmn:exclusiveGateway id="Gateway_1dgy78w" name="Zgłoszenie zasadne?">
       <bpmn:incoming>Flow_1krghux</bpmn:incoming>
       <bpmn:outgoing>Flow_0nl3f7f</bpmn:outgoing>
       <bpmn:outgoing>Flow_02oukr0</bpmn:outgoing>
@@ -24,7 +29,7 @@
     <bpmn:endEvent id="Event_130zl31" name="Zgłoszenie nieprzyjęte">
       <bpmn:incoming>Flow_02oukr0</bpmn:incoming>
     </bpmn:endEvent>
-    <bpmn:exclusiveGateway id="Gateway_0ba1k8m">
+    <bpmn:exclusiveGateway id="Gateway_0ba1k8m" name="Angażować GPR?">
       <bpmn:incoming>Flow_0ydo3g4</bpmn:incoming>
       <bpmn:outgoing>Flow_0ljxyw2</bpmn:outgoing>
       <bpmn:outgoing>Flow_0by5d7o</bpmn:outgoing>
@@ -32,26 +37,159 @@
     <bpmn:endEvent id="Event_0d071ti" name="Policja przeprowadza działania">
       <bpmn:incoming>Flow_0by5d7o</bpmn:incoming>
     </bpmn:endEvent>
-    <bpmn:intermediateThrowEvent id="Event_1hl32ah">
-      <bpmn:incoming>Flow_1g238dc</bpmn:incoming>
-    </bpmn:intermediateThrowEvent>
     <bpmn:task id="Activity_053uhpt" name="Zadysponowanie GPR">
       <bpmn:incoming>Flow_0ljxyw2</bpmn:incoming>
       <bpmn:outgoing>Flow_1g238dc</bpmn:outgoing>
     </bpmn:task>
+    <bpmn:intermediateThrowEvent id="Event_1hl32ah" name="Wezwanie GPR">
+      <bpmn:incoming>Flow_1g238dc</bpmn:incoming>
+      <bpmn:outgoing>Flow_P1</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MED_Pol_Wezwanie" />
+    </bpmn:intermediateThrowEvent>
+    <bpmn:intermediateCatchEvent id="Event_Pol_Dostepnosc" name="Informacja o dostępności wolontariuszy">
+      <bpmn:incoming>Flow_P1</bpmn:incoming>
+      <bpmn:outgoing>Flow_P2</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MED_Pol_Dostepnosc" />
+    </bpmn:intermediateCatchEvent>
     <bpmn:sequenceFlow id="Flow_05doxs7" sourceRef="Event_0na7iso" targetRef="Activity_12yy3v7" />
     <bpmn:sequenceFlow id="Flow_1krghux" sourceRef="Activity_12yy3v7" targetRef="Gateway_1dgy78w" />
-    <bpmn:sequenceFlow id="Flow_0nl3f7f" sourceRef="Gateway_1dgy78w" targetRef="Activity_0h91itm" />
-    <bpmn:sequenceFlow id="Flow_02oukr0" sourceRef="Gateway_1dgy78w" targetRef="Event_130zl31" />
+    <bpmn:sequenceFlow id="Flow_0nl3f7f" name="tak" sourceRef="Gateway_1dgy78w" targetRef="Activity_0h91itm" />
+    <bpmn:sequenceFlow id="Flow_02oukr0" name="nie" sourceRef="Gateway_1dgy78w" targetRef="Event_130zl31" />
     <bpmn:sequenceFlow id="Flow_0ydo3g4" sourceRef="Activity_0h91itm" targetRef="Gateway_0ba1k8m" />
-    <bpmn:sequenceFlow id="Flow_0ljxyw2" sourceRef="Gateway_0ba1k8m" targetRef="Activity_053uhpt" />
-    <bpmn:sequenceFlow id="Flow_0by5d7o" sourceRef="Gateway_0ba1k8m" targetRef="Event_0d071ti" />
+    <bpmn:sequenceFlow id="Flow_0ljxyw2" name="tak" sourceRef="Gateway_0ba1k8m" targetRef="Activity_053uhpt" />
+    <bpmn:sequenceFlow id="Flow_0by5d7o" name="nie" sourceRef="Gateway_0ba1k8m" targetRef="Event_0d071ti" />
     <bpmn:sequenceFlow id="Flow_1g238dc" sourceRef="Activity_053uhpt" targetRef="Event_1hl32ah" />
+    <bpmn:sequenceFlow id="Flow_P1" sourceRef="Event_1hl32ah" targetRef="Event_Pol_Dostepnosc" />
+    <bpmn:sequenceFlow id="Flow_P2" sourceRef="Event_Pol_Dostepnosc" targetRef="Gateway_Pol_Dostepnosc" />
+    <bpmn:sequenceFlow id="Flow_P6" sourceRef="Gateway_Pol_Oczekiwanie" targetRef="Event_Pol_Koordynacja" />
+    <bpmn:sequenceFlow id="Flow_P7" sourceRef="Gateway_Pol_Oczekiwanie" targetRef="Event_Pol_RaportB" />
+    <bpmn:intermediateCatchEvent id="Event_Pol_Koordynacja" name="Przejęcie koordynacji od GPR">
+      <bpmn:incoming>Flow_P6</bpmn:incoming>
+      <bpmn:outgoing>Flow_P8</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MED_Pol_Koordynacja" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:task id="Activity_Pol_Przejecie" name="Przejęcie działań przez policję">
+      <bpmn:incoming>Flow_P8</bpmn:incoming>
+      <bpmn:outgoing>Flow_P9</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:intermediateCatchEvent id="Event_Pol_RaportA" name="Otrzymanie raportu z akcji">
+      <bpmn:incoming>Flow_P9</bpmn:incoming>
+      <bpmn:outgoing>Flow_P10</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MED_Pol_RaportA" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:intermediateCatchEvent id="Event_Pol_RaportB" name="Otrzymanie raportu z akcji">
+      <bpmn:incoming>Flow_P7</bpmn:incoming>
+      <bpmn:outgoing>Flow_P11</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MED_Pol_RaportB" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:exclusiveGateway id="Gateway_Pol_Join">
+      <bpmn:incoming>Flow_P10</bpmn:incoming>
+      <bpmn:incoming>Flow_P11</bpmn:incoming>
+      <bpmn:outgoing>Flow_P12</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="Event_Pol_Koniec" name="Akcja zakończona">
+      <bpmn:incoming>Flow_P12</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_P8" sourceRef="Event_Pol_Koordynacja" targetRef="Activity_Pol_Przejecie" />
+    <bpmn:sequenceFlow id="Flow_P9" sourceRef="Activity_Pol_Przejecie" targetRef="Event_Pol_RaportA" />
+    <bpmn:sequenceFlow id="Flow_P10" sourceRef="Event_Pol_RaportA" targetRef="Gateway_Pol_Join" />
+    <bpmn:sequenceFlow id="Flow_P11" sourceRef="Event_Pol_RaportB" targetRef="Gateway_Pol_Join" />
+    <bpmn:sequenceFlow id="Flow_P12" sourceRef="Gateway_Pol_Join" targetRef="Event_Pol_Koniec" />
+    <bpmn:eventBasedGateway id="Gateway_Pol_Oczekiwanie">
+      <bpmn:incoming>Flow_P5</bpmn:incoming>
+      <bpmn:outgoing>Flow_P6</bpmn:outgoing>
+      <bpmn:outgoing>Flow_P7</bpmn:outgoing>
+    </bpmn:eventBasedGateway>
+    <bpmn:sequenceFlow id="Flow_P3" name="tak" sourceRef="Gateway_Pol_Dostepnosc" targetRef="Event_Pol_Kierownictwo" />
+    <bpmn:sequenceFlow id="Flow_P5" sourceRef="Event_Pol_Kierownictwo" targetRef="Gateway_Pol_Oczekiwanie" />
+    <bpmn:exclusiveGateway id="Gateway_Pol_Dostepnosc" name="Dostępność wystarczająca?">
+      <bpmn:incoming>Flow_P2</bpmn:incoming>
+      <bpmn:outgoing>Flow_P3</bpmn:outgoing>
+      <bpmn:outgoing>Flow_P4</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="Event_Pol_Odwolanie" name="Odwołanie GPR, policja prowadzi działania">
+      <bpmn:incoming>Flow_P4</bpmn:incoming>
+      <bpmn:messageEventDefinition id="MED_Pol_Odwolanie" />
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_P4" name="nie" sourceRef="Gateway_Pol_Dostepnosc" targetRef="Event_Pol_Odwolanie" />
+    <bpmn:intermediateThrowEvent id="Event_Pol_Kierownictwo" name="Przekazanie kierownictwa akcji GPR">
+      <bpmn:incoming>Flow_P3</bpmn:incoming>
+      <bpmn:outgoing>Flow_P5</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MED_Pol_Kierownictwo" />
+    </bpmn:intermediateThrowEvent>
+  </bpmn:process>
+  <bpmn:process id="Process_0uloops" isExecutable="false">
+    <bpmn:startEvent id="Event_GPR_Start" name="Wezwanie od komendanta">
+      <bpmn:outgoing>Flow_G1</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MED_GPR_Start" />
+    </bpmn:startEvent>
+    <bpmn:task id="Activity_GPR_Dostepnosc" name="Zebranie informacji o dostępności wolontariuszy">
+      <bpmn:incoming>Flow_G1</bpmn:incoming>
+      <bpmn:outgoing>Flow_G2</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:intermediateThrowEvent id="Event_GPR_Dostepnosc" name="Przekazanie dostępności komendantowi">
+      <bpmn:incoming>Flow_G2</bpmn:incoming>
+      <bpmn:outgoing>Flow_G3</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MED_GPR_Dostepnosc" />
+    </bpmn:intermediateThrowEvent>
+    <bpmn:sequenceFlow id="Flow_G1" sourceRef="Event_GPR_Start" targetRef="Activity_GPR_Dostepnosc" />
+    <bpmn:sequenceFlow id="Flow_G2" sourceRef="Activity_GPR_Dostepnosc" targetRef="Event_GPR_Dostepnosc" />
+    <bpmn:sequenceFlow id="Flow_G3" sourceRef="Event_GPR_Dostepnosc" targetRef="Gateway_GPR_Decyzja" />
+    <bpmn:sequenceFlow id="Flow_G9" sourceRef="Activity_GPR_Planowanie" targetRef="Activity_GPR_Zbiorka" />
+    <bpmn:sequenceFlow id="Flow_G10" sourceRef="Activity_GPR_Zbiorka" targetRef="Activity_GPR_Urzadzenia" />
+    <bpmn:sequenceFlow id="Flow_G11" sourceRef="Activity_GPR_Urzadzenia" targetRef="Gateway_GPR_Petla" />
+    <bpmn:sequenceFlow id="Flow_G12" sourceRef="Gateway_GPR_Petla" targetRef="Activity_GPR_Przeszukiwanie" />
+    <bpmn:task id="Activity_GPR_Planista" name="Wyznaczenie planisty">
+      <bpmn:incoming>Flow_G6</bpmn:incoming>
+      <bpmn:outgoing>Flow_G8</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:sequenceFlow id="Flow_G4" sourceRef="Gateway_GPR_Decyzja" targetRef="Event_GPR_Kierownictwo" />
+    <bpmn:sequenceFlow id="Flow_G6" sourceRef="Event_GPR_Kierownictwo" targetRef="Activity_GPR_Planista" />
+    <bpmn:sequenceFlow id="Flow_G7" sourceRef="Event_GPR_Odwolanie" targetRef="Event_GPR_BezUdzialu" />
+    <bpmn:sequenceFlow id="Flow_G8" sourceRef="Activity_GPR_Planista" targetRef="Activity_GPR_Planowanie" />
+    <bpmn:eventBasedGateway id="Gateway_GPR_Decyzja">
+      <bpmn:incoming>Flow_G3</bpmn:incoming>
+      <bpmn:outgoing>Flow_G4</bpmn:outgoing>
+      <bpmn:outgoing>Flow_G5</bpmn:outgoing>
+    </bpmn:eventBasedGateway>
+    <bpmn:intermediateCatchEvent id="Event_GPR_Odwolanie" name="Odwołanie GPR">
+      <bpmn:incoming>Flow_G5</bpmn:incoming>
+      <bpmn:outgoing>Flow_G7</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MED_GPR_Odwolanie" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:sequenceFlow id="Flow_G5" sourceRef="Gateway_GPR_Decyzja" targetRef="Event_GPR_Odwolanie" />
+    <bpmn:intermediateCatchEvent id="Event_GPR_Kierownictwo" name="Przejęcie kierownictwa akcji">
+      <bpmn:incoming>Flow_G4</bpmn:incoming>
+      <bpmn:outgoing>Flow_G6</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MED_GPR_Kierownictwo" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:endEvent id="Event_GPR_BezUdzialu" name="GPR nie uczestniczy w akcji">
+      <bpmn:incoming>Flow_G7</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:task id="Activity_GPR_Planowanie" name="Wyznaczenie sektorów, podgrup i punktu zbiórki">
+      <bpmn:incoming>Flow_G8</bpmn:incoming>
+      <bpmn:outgoing>Flow_G9</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Activity_GPR_Zbiorka" name="Dojazd sztabu i wezwanie jednostek">
+      <bpmn:incoming>Flow_G9</bpmn:incoming>
+      <bpmn:outgoing>Flow_G10</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Gateway_GPR_Petla">
+      <bpmn:incoming>Flow_G11</bpmn:incoming>
+      <bpmn:outgoing>Flow_G12</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Activity_GPR_Urzadzenia" name="Wydanie urządzeń SARA i wyznaczenie dowódców podgrup">
+      <bpmn:incoming>Flow_G10</bpmn:incoming>
+      <bpmn:outgoing>Flow_G11</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Activity_GPR_Przeszukiwanie" name="Przeszukiwanie sektorów">
+      <bpmn:incoming>Flow_G12</bpmn:incoming>
+    </bpmn:task>
   </bpmn:process>
   <bpmndi:BPMNDiagram id="BPMNDiagram_1">
     <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Collaboration_1phi8ev">
       <bpmndi:BPMNShape id="Participant_1rko2zx_di" bpmnElement="Participant_1rko2zx" isHorizontal="true">
-        <dc:Bounds x="160" y="60" width="930" height="250" />
+        <dc:Bounds x="160" y="40" width="3588" height="270" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Event_0na7iso_di" bpmnElement="Event_0na7iso">
@@ -66,6 +204,9 @@
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Gateway_1dgy78w_di" bpmnElement="Gateway_1dgy78w" isMarkerVisible="true">
         <dc:Bounds x="505" y="95" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="490" y="64" width="80" height="27" />
+        </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Activity_0h91itm_di" bpmnElement="Activity_0h91itm">
         <dc:Bounds x="610" y="80" width="100" height="80" />
@@ -79,6 +220,9 @@
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Gateway_0ba1k8m_di" bpmnElement="Gateway_0ba1k8m" isMarkerVisible="true">
         <dc:Bounds x="765" y="95" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="750" y="64" width="80" height="27" />
+        </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Event_0d071ti_di" bpmnElement="Event_0d071ti">
         <dc:Bounds x="872" y="212" width="36" height="36" />
@@ -86,12 +230,72 @@
           <dc:Bounds x="856" y="255" width="70" height="40" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Event_1hl32ah_di" bpmnElement="Event_1hl32ah">
-        <dc:Bounds x="1032" y="102" width="36" height="36" />
-      </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Activity_053uhpt_di" bpmnElement="Activity_053uhpt">
         <dc:Bounds x="860" y="80" width="100" height="80" />
         <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_1hl32ah_di" bpmnElement="Event_1hl32ah">
+        <dc:Bounds x="1042" y="102" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1021" y="83" width="78" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_Pol_Dostepnosc_di" bpmnElement="Event_Pol_Dostepnosc">
+        <dc:Bounds x="1262" y="102" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1246" y="58" width="67" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_Pol_Koordynacja_di" bpmnElement="Event_Pol_Koordynacja">
+        <dc:Bounds x="3102" y="102" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3084" y="52" width="71" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_Pol_Przejecie_di" bpmnElement="Activity_Pol_Przejecie">
+        <dc:Bounds x="3180" y="80" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_Pol_RaportA_di" bpmnElement="Event_Pol_RaportA">
+        <dc:Bounds x="3342" y="102" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3326" y="138" width="69" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_Pol_RaportB_di" bpmnElement="Event_Pol_RaportB">
+        <dc:Bounds x="3432" y="212" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3415" y="174.5" width="69" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_Pol_Join_di" bpmnElement="Gateway_Pol_Join" isMarkerVisible="true">
+        <dc:Bounds x="3525" y="95" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_Pol_Koniec_di" bpmnElement="Event_Pol_Koniec">
+        <dc:Bounds x="3612" y="102" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="3586" y="138" width="89" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_Pol_Oczekiwanie_di" bpmnElement="Gateway_Pol_Oczekiwanie">
+        <dc:Bounds x="1775" y="95" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_Pol_Dostepnosc_di" bpmnElement="Gateway_Pol_Dostepnosc" isMarkerVisible="true">
+        <dc:Bounds x="1375" y="95" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1355" y="64" width="90" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_Pol_Odwolanie_di" bpmnElement="Event_Pol_Odwolanie">
+        <dc:Bounds x="1432" y="212" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1439" y="168" width="82" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_Pol_Kierownictwo_di" bpmnElement="Event_Pol_Kierownictwo">
+        <dc:Bounds x="1632" y="102" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1618" y="58" width="63" height="40" />
+        </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="Flow_05doxs7_di" bpmnElement="Flow_05doxs7">
         <di:waypoint x="298" y="120" />
@@ -125,7 +329,181 @@
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_1g238dc_di" bpmnElement="Flow_1g238dc">
         <di:waypoint x="960" y="120" />
-        <di:waypoint x="1032" y="120" />
+        <di:waypoint x="1042" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_P1_di" bpmnElement="Flow_P1">
+        <di:waypoint x="1078" y="120" />
+        <di:waypoint x="1262" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_P2_di" bpmnElement="Flow_P2">
+        <di:waypoint x="1298" y="120" />
+        <di:waypoint x="1375" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_P6_di" bpmnElement="Flow_P6">
+        <di:waypoint x="1825" y="120" />
+        <di:waypoint x="3102" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_P7_di" bpmnElement="Flow_P7">
+        <di:waypoint x="1800" y="145" />
+        <di:waypoint x="1800" y="230" />
+        <di:waypoint x="3432" y="230" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_P8_di" bpmnElement="Flow_P8">
+        <di:waypoint x="3138" y="120" />
+        <di:waypoint x="3180" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_P9_di" bpmnElement="Flow_P9">
+        <di:waypoint x="3280" y="120" />
+        <di:waypoint x="3342" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_P10_di" bpmnElement="Flow_P10">
+        <di:waypoint x="3378" y="120" />
+        <di:waypoint x="3525" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_P11_di" bpmnElement="Flow_P11">
+        <di:waypoint x="3468" y="230" />
+        <di:waypoint x="3550" y="230" />
+        <di:waypoint x="3550" y="145" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_P12_di" bpmnElement="Flow_P12">
+        <di:waypoint x="3575" y="120" />
+        <di:waypoint x="3612" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_P3_di" bpmnElement="Flow_P3">
+        <di:waypoint x="1425" y="120" />
+        <di:waypoint x="1632" y="120" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1523" y="95" width="15" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_P5_di" bpmnElement="Flow_P5">
+        <di:waypoint x="1668" y="120" />
+        <di:waypoint x="1775" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_P4_di" bpmnElement="Flow_P4">
+        <di:waypoint x="1400" y="145" />
+        <di:waypoint x="1400" y="230" />
+        <di:waypoint x="1432" y="230" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1408" y="178" width="15" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Participant_120rd2o_di" bpmnElement="Participant_120rd2o" isHorizontal="true">
+        <dc:Bounds x="160" y="310" width="3408" height="340" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_GPR_Start_di" bpmnElement="Event_GPR_Start">
+        <dc:Bounds x="1042" y="422" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_GPR_Dostepnosc_di" bpmnElement="Activity_GPR_Dostepnosc">
+        <dc:Bounds x="1120" y="400" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_GPR_Dostepnosc_di" bpmnElement="Event_GPR_Dostepnosc">
+        <dc:Bounds x="1262" y="422" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_GPR_Planista_di" bpmnElement="Activity_GPR_Planista">
+        <dc:Bounds x="1780" y="400" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_GPR_Decyzja_di" bpmnElement="Gateway_GPR_Decyzja">
+        <dc:Bounds x="1365" y="415" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_GPR_Odwolanie_di" bpmnElement="Event_GPR_Odwolanie">
+        <dc:Bounds x="1432" y="522" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1411" y="558" width="79" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_GPR_Kierownictwo_di" bpmnElement="Event_GPR_Kierownictwo">
+        <dc:Bounds x="1632" y="422" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1606" y="458" width="89" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_GPR_BezUdzialu_di" bpmnElement="Event_GPR_BezUdzialu">
+        <dc:Bounds x="1632" y="522" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1617" y="570" width="68" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_GPR_Planowanie_di" bpmnElement="Activity_GPR_Planowanie">
+        <dc:Bounds x="1980" y="400" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_GPR_Zbiorka_di" bpmnElement="Activity_GPR_Zbiorka">
+        <dc:Bounds x="2170" y="400" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_GPR_Petla_di" bpmnElement="Gateway_GPR_Petla" isMarkerVisible="true">
+        <dc:Bounds x="2555" y="415" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_GPR_Urzadzenia_di" bpmnElement="Activity_GPR_Urzadzenia">
+        <dc:Bounds x="2370" y="400" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_GPR_Przeszukiwanie_di" bpmnElement="Activity_GPR_Przeszukiwanie">
+        <dc:Bounds x="2670" y="400" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_G1_di" bpmnElement="Flow_G1">
+        <di:waypoint x="1078" y="440" />
+        <di:waypoint x="1120" y="440" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_G2_di" bpmnElement="Flow_G2">
+        <di:waypoint x="1220" y="440" />
+        <di:waypoint x="1262" y="440" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_G3_di" bpmnElement="Flow_G3">
+        <di:waypoint x="1298" y="440" />
+        <di:waypoint x="1365" y="440" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_G9_di" bpmnElement="Flow_G9">
+        <di:waypoint x="2080" y="440" />
+        <di:waypoint x="2170" y="440" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_G10_di" bpmnElement="Flow_G10">
+        <di:waypoint x="2270" y="440" />
+        <di:waypoint x="2370" y="440" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_G11_di" bpmnElement="Flow_G11">
+        <di:waypoint x="2470" y="440" />
+        <di:waypoint x="2555" y="440" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_G12_di" bpmnElement="Flow_G12">
+        <di:waypoint x="2605" y="440" />
+        <di:waypoint x="2670" y="440" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_G4_di" bpmnElement="Flow_G4">
+        <di:waypoint x="1415" y="440" />
+        <di:waypoint x="1632" y="440" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_G6_di" bpmnElement="Flow_G6">
+        <di:waypoint x="1668" y="440" />
+        <di:waypoint x="1780" y="440" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_G7_di" bpmnElement="Flow_G7">
+        <di:waypoint x="1468" y="540" />
+        <di:waypoint x="1632" y="540" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_G8_di" bpmnElement="Flow_G8">
+        <di:waypoint x="1880" y="440" />
+        <di:waypoint x="1980" y="440" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_G5_di" bpmnElement="Flow_G5">
+        <di:waypoint x="1390" y="465" />
+        <di:waypoint x="1390" y="540" />
+        <di:waypoint x="1432" y="540" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1q8yst8_di" bpmnElement="Flow_1q8yst8">
+        <di:waypoint x="1060" y="138" />
+        <di:waypoint x="1060" y="422" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="MF_Dostepnosc_di" bpmnElement="MF_Dostepnosc">
+        <di:waypoint x="1280" y="422" />
+        <di:waypoint x="1280" y="138" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="MF_Odwolanie_di" bpmnElement="MF_Odwolanie">
+        <di:waypoint x="1450" y="248" />
+        <di:waypoint x="1450" y="522" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="MF_Kierownictwo_di" bpmnElement="MF_Kierownictwo">
+        <di:waypoint x="1650" y="138" />
+        <di:waypoint x="1650" y="422" />
       </bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>
